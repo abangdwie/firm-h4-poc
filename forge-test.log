@@ -1,0 +1,42 @@
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 806.95ms
+Compiler run successful!
+
+Ran 4 tests for test/H4PoC.t.sol:H4PoC
+[PASS] test_H4_crvControlBorrowsAgain() (gas: 1748161)
+Logs:
+  fork block: 26514979
+  fork timestamp: 1795883903
+  control step1: first borrow OK
+  control step4: DBR minted as edge-case compensation: 9512937595129375
+  control step5: second borrow SUCCEEDS on the minter-BC market
+
+[PASS] test_H4_liveConfig() (gas: 152792)
+Logs:
+  fork block: 26514979
+  fork timestamp: 1795883903
+
+[PASS] test_H4_longLoanVictimStillBlocked() (gas: 1777807)
+Logs:
+  fork block: 26514979
+  fork timestamp: 1795883903
+  long: dueTokensAccrued after 30d full repay (DBR): 410958904109589041095
+  long: isPriceStale after +31d warp (fork artifact, feed frozen): true
+  long: second borrow after a 30-day loan reverts 'Denied by borrow controller'
+
+[PASS] test_H4_sfraxVictimBlockedForever() (gas: 2514685)
+Logs:
+  fork block: 26514979
+  fork timestamp: 1795883903
+  step1: first borrow OK
+  step2: dueTokensAccrued after full repay (DBR): 285388127853881278
+  step2: lastUpdated after repay: 1795885703
+  step4: no self-service recovery (accrueDueTokens + repay(0) are no-ops)
+  step5: borrowAllowed(user) on BC 0xeebe returns false (price fresh, edge case is the cause)
+  step6: second borrow reverts 'Denied by borrow controller'
+  step7: still blocked after +365 days (permanent while BC is not a minter)
+  step8: victim can still withdraw all collateral (funds not locked)
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.39s (38.46ms CPU time)
+
+Ran 1 test suite in 1.39s (1.39s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
